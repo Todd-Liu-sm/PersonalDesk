@@ -1,0 +1,316 @@
+@media (max-height: 810px) {
+  .brand {
+    height: 65px;
+  }
+  .nav-caption {
+    margin-top: 17px;
+  }
+  .sidebar nav button {
+    height: 34px;
+  }
+  .sidebar nav.bottom {
+    padding-block: 9px;
+  }
+  .sidebar nav.bottom button {
+    height: 33px;
+  }
+  .reader-top {
+    padding-top: 14px;
+  }
+  .reading-frame {
+    padding-top: 10px;
+  }
+}
+@media (max-width: 1199px) {
+  .app-shell {
+    grid-template-columns: 195px minmax(0, 1fr);
+  }
+  .brand {
+    padding-inline: 16px;
+    gap: 8px;
+  }
+  .brand b {
+    font-size: 18px;
+  }
+  .brand > span {
+    font-size: 10px;
+    padding-left: 7px;
+  }
+  .panes {
+    grid-template-columns: 302px minmax(0, 1fr);
+  }
+  .reading-frame {
+    padding-inline: 25px;
+  }
+  .top-actions {
+    gap: 16px;
+  }
+  .topbar {
+    padding-inline: 22px;
+    gap: 14px;
+  }
+  .demo-label span {
+    display: none;
+  }
+  .reader-top {
+    padding-inline: 20px;
+  }
+  .asset-row {
+    padding: 13px 10px;
+  }
+  .row-main {
+    gap: 7px;
+  }
+  .row-main strong {
+    font-size: 13.5px;
+  }
+  .list-head {
+    padding-left: 20px;
+  }
+  .tabs {
+    gap: 21px;
+  }
+}
+@media (max-width: 1010px) {
+  .app-shell {
+    display: flex;
+  }
+  .desk {
+    flex: 1;
+  }
+  .nav-button.mobile,
+  .brand .mobile {
+    display: flex;
+  }
+  .brand .mobile {
+    margin-left: auto;
+  }
+  .sidebar {
+    display: none;
+  }
+  .nav-open .sidebar {
+    display: flex;
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    z-index: 21;
+    width: 245px;
+    box-shadow: var(--shadow);
+  }
+  .drawer-overlay {
+    position: fixed;
+    inset: 0;
+    background: #1a332e45;
+    z-index: 20;
+  }
+  .searchbox {
+    width: auto;
+    flex: 1;
+    max-width: 480px;
+  }
+  .top-actions {
+    margin-left: auto;
+  }
+  .topbar {
+    height: 61px;
+    padding: 0 15px 0 11px;
+    gap: 10px;
+  }
+  .reader-top {
+    padding-inline: 18px;
+  }
+  .decision {
+    padding-inline: 14px;
+  }
+  .decision > p {
+    font-size: 14px;
+  }
+}
+@media (max-width: 745px) {
+  .panes {
+    display: flex;
+  }
+  .listcol,
+  .reader {
+    flex: 1;
+    border: none;
+  }
+  .reader,
+  .idle {
+    display: none;
+  }
+  .has-selection .reader,
+  .has-selection .idle,
+  .reader-top .mobile {
+    display: flex;
+  }
+  .has-selection .listcol {
+    display: none;
+  }
+  .list-head {
+    padding: 12px 17px;
+  }
+  .list-scroll {
+    padding-inline: 8px;
+  }
+  .asset-row {
+    padding: 13px 12px;
+  }
+  .row-main strong {
+    font-size: 14.5px;
+  }
+  .reader-top {
+    padding: 10px 13px;
+    gap: 5px;
+  }
+  .reading-frame {
+    padding: 12px 21px 42px;
+  }
+  .message-copy p {
+    font-size: 14px;
+  }
+  .message {
+    gap: 10px;
+  }
+  .demo-label,
+  .connection-state span,
+  kbd {
+    display: none;
+  }
+  .top-actions {
+    gap: 13px;
+  }
+  .topbar .primary {
+    padding: 7px 12px;
+    gap: 5px;
+  }
+  .topbar {
+    gap: 8px;
+  }
+  .topbar .searchbox {
+    padding: 0 9px;
+    gap: 6px;
+    max-width: none;
+  }
+  .topbar .searchbox input {
+    font-size: 12px;
+  }
+  .top-actions .connection-state {
+    padding: 3px 1px;
+  }
+  .titleblock h1 {
+    font-size: 21px;
+  }
+  .message-tools {
+    opacity: 1;
+  }
+  .intro h1 {
+    font-size: 22px;
+  }
+  .folder-art {
+    width: 212px;
+  }
+  .supported {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    max-width: 330px;
+    margin: auto;
+    padding-block: 19px;
+  }
+  .supported strong {
+    margin: 0;
+  }
+  .intro-actions {
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+  .intro-actions .btn {
+    font-size: 13px;
+    padding: 7px 12px;
+  }
+  .modal-head {
+    padding: 18px;
+  }
+  .modal-body {
+    padding: 2px 18px 18px;
+  }
+  .modal-actions {
+    padding: 14px 18px;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .modal-actions .btn {
+    padding: 7px 12px;
+  }
+  .numbers b {
+    font-size: 15px;
+  }
+  .modal-head h2 {
+    font-size: 17px;
+  }
+  .toast {
+    bottom: 16px;
+  }
+}
+@media (max-width: 420px) {
+  .topbar {
+    padding-inline: 7px 10px;
+  }
+  .top-actions {
+    gap: 10px;
+  }
+  .topbar .primary {
+    padding-inline: 9px;
+    font-size: 12px;
+  }
+  .searchbox input {
+    width: 100%;
+  }
+  .reading-frame {
+    padding-inline: 16px;
+  }
+  .tabs {
+    gap: 16px;
+  }
+  .tabs button {
+    font-size: 13px;
+  }
+  .message-tools .icon {
+    width: 24px;
+  }
+  .avatar {
+    width: 28px;
+    height: 28px;
+  }
+  .meta {
+    font-size: 11px;
+  }
+  .actions {
+    gap: 0;
+  }
+  .modal {
+    max-width: 96vw;
+    width: 96vw;
+  }
+  .modal-actions .caption {
+    flex-basis: 100%;
+  }
+  .pair {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .intro-actions .btn {
+    padding-inline: 10px;
+    gap: 4px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

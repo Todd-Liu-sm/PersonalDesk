@@ -1,0 +1,7 @@
+{
+  "name": "duoagent-local",
+  "private": true,
+  "dependencies": {
+    "acpx": "0.27.4"
+  }
+}

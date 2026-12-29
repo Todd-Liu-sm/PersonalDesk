@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="session" content="__SESSION__"><title>DuoAgent · 工作台</title>
+  <link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/desk.css">
+  <link rel="stylesheet" href="/control.css">
+  <script src="/control.js" defer></script>
+  <script src="/desk.js" defer></script>
+</head>
+<body>
+<aside>
+  <a class="brand" href="#control"><img src="/mark.svg" alt="" width="34" height="34">DuoAgent</a>
+  <nav>
+    <a href="#control" data-icon="route">总控台</a>
+    <a href="#hub" data-icon="tune">资源中心</a>
+    <a href="#desk" data-icon="desk">工作台</a>
+    <a href="#runs" data-icon="history">任务记录</a>
+    <a href="#routes" data-icon="route">模型与技能</a>
+    <a href="#gateway" data-icon="tune">套餐网关</a>
+    <a href="#billing" data-icon="wallet">用量与费用</a>
+  </nav>
+  <div class="bottom">
+    <a href="#billing" id="mini"></a>
+    <button id="help" data-icon="help">使用说明</button>
+  </div>
+</aside>
+<main>
+  <header><div id="crumb">工作台</div><div class="flex"><span id="link">连接中</span><button data-icon="sync" id="refresh" title="刷新数据" aria-label="刷新数据"></button></div></header>
+  <div class="content">
+    <section id="desk">
+      <div class="intro row">
+        <div><h1>新建任务</h1><p>描述你的目标，DuoAgent 会为你匹配模型和执行器。</p></div>
+        <button class="white" id="demo" data-icon="play" title="用固定示例体验两步流程，不调用付费模型">免费演练</button>
+      </div>
+      <div class="split">
+        <form class="panel" id="compose">
+          <div class="row"><h2><label for="text">任务描述</label></h2><span class="muted" id="count">0 / 19,000</span></div>
+          <textarea id="text" maxlength="19000" required placeholder="例如，帮我写一个 Python 函数，去除列表中的重复项，保持原有顺序。请给出边界测试。"></textarea>
+          <div class="samples flex"><span>试一试</span>
+            <button type="button" data-example="code" data-icon="code">写代码</button>
+            <button type="button" data-example="write" data-icon="pen">写文案</button>
+            <button type="button" data-example="test" data-icon="test">设计测试</button>
+          </div>
+          <div class="fields">
+            <label>任务类型<select id="role"><option value="auto">自动识别</option></select></label>
+            <label>模型与执行器<select id="via"><option value="pool">多套餐自动分工</option><option value="quota">豆包与夜间免费</option><option value="auto">按量付费 · 自动匹配</option></select></label>
+          </div>
+          <div class="row option"><label class="flex" for="review">独立审查 <small id="reviewTip">用新的上下文检查结果</small></label>
+            <input id="review" type="checkbox" role="switch" checked></div>
+          <details id="prefs"><summary data-icon="tune">更多设置</summary>
+            <div class="row"><label for="limit" id="limitLabel">单步输出上限</label>
+            <select id="limit"><option>512</option><option>1024</option><option selected>2048</option><option>4096</option><option>8192</option></select></div>
+            <div class="row"><label for="guide">附加技能指引</label><input type="checkbox" role="switch" id="guide" checked></div>
+            <p id="guideText"></p>
+          </details>
+          <div class="row foot"><button type="button" id="handoff" data-icon="copy">复制到其他客户端</button>
+            <button id="preview" type="submit" class="primary">预览派单<span data-icon="arrow"></span></button></div>
+        </form>
+        <section class="panel flow">
+          <div class="row"><h2>分工方案</h2><span class="pill" id="steps"></span></div>
+          <div id="flow" aria-live="polite"></div>
+          <div class="summary" id="summary"></div>
+        </section>
+      </div>
+      <div class="row recent"><h2>最近任务</h2><a class="flex" href="#runs">查看全部<span data-icon="right"></span></a></div>
+      <div id="recent" class="panel list"></div>
+    </section>
+    <section id="page" hidden></section>
+  </div>
+</main>
+<dialog id="modal" aria-labelledby="dialogTitle">
+  <div class="row"><h2 id="dialogTitle"></h2><button id="close" aria-label="关闭" data-icon="close"></button></div>
+  <div id="body"></div>
+  <div class="actions"><button class="white" id="cancel">返回修改</button><button class="primary" id="confirm">确认付费派单</button></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>

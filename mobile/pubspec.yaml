@@ -1,0 +1,20 @@
+name: personal_desk
+description: "个人工作台 · 任务、执行与分组留言"
+publish_to: none
+version: 0.3.0+300
+environment:
+  sdk: ^3.14.4
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.1.0
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/LICENSE
+    - assets/NOTICE.md
+    - assets/ZXING-LICENSE

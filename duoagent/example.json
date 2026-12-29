@@ -1,0 +1,19 @@
+{
+  "tasks": [
+    {
+      "id": "impl",
+      "role": "code",
+      "task": "实现 Python 函数 double(n)，返回整数 n 的两倍。只交付函数。",
+      "limit": 512
+    },
+    {
+      "id": "audit",
+      "role": "review",
+      "task": "检查 double 对正整数、零、负整数是否都返回两倍。",
+      "needs": [
+        "impl"
+      ],
+      "limit": 512
+    }
+  ]
+}

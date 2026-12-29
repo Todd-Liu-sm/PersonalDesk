@@ -1,0 +1,119 @@
+{
+  "roles": {
+    "extract": "glm",
+    "write": "qwen",
+    "code": "flash",
+    "test": "flash",
+    "review": "critic",
+    "reason": "pro"
+  },
+  "routes": {
+    "glm-pack": {
+      "harness": "pi", "model": "glm-5.3-flash",
+      "base": "https://open.bigmodel.cn/api/paas/v4", "env": "ZHIPU_API_KEY"
+    },
+    "glm-pack-code": {
+      "harness": "opencode", "model": "glm-5.3-flash",
+      "base": "https://open.bigmodel.cn/api/paas/v4", "env": "ZHIPU_API_KEY"
+    },
+    "qwenwork-ds": {
+      "harness": "magpie",
+      "model": "qwenwork/deepseek-flash",
+      "base": "http://127.0.0.1:17864/v1"
+    },
+    "trae-flash": {
+      "harness": "magpie",
+      "model": "trae-cn/glm-5.3-flash",
+      "base": "http://127.0.0.1:17864/v1"
+    },
+    "doubao-lite": {
+      "harness": "doubao-cli",
+      "model": "seed-lite-7b",
+      "base": "https://www.doubao.com"
+    },
+    "glm-code": {
+      "harness": "opencode",
+      "model": "glm-4.7-flash",
+      "thinking_off": true,
+      "base": "https://open.bigmodel.cn/api/paas/v4",
+      "env": "ZHIPU_API_KEY"
+    },
+    "qwenwork": {
+      "harness": "magpie",
+      "model": "qwenwork/flash",
+      "base": "http://127.0.0.1:17864/v1"
+    },
+    "trae-cn": {
+      "harness": "magpie",
+      "model": "trae-cn/Doubao-Seed-Code",
+      "base": "http://127.0.0.1:17864/v1"
+    },
+    "doubao-cli": {
+      "harness": "doubao-cli",
+      "model": "seed-2-2-preview",
+      "base": "https://www.doubao.com"
+    },
+    "trae-code": {
+      "harness": "trae-cli",
+      "model": "Doubao-Seed-Code",
+      "base": "https://www.trae.cn"
+    },
+    "trae-glm": {
+      "harness": "trae-cli",
+      "model": "glm-5.3-flash",
+      "base": "https://www.trae.cn"
+    },
+    "doubao": {
+      "harness": "pi",
+      "model": "",
+      "model_env": "ARK_MODEL_ID",
+      "base": "https://ark.cn-beijing.volces.com/api/v3",
+      "env": "ARK_API_KEY"
+    },
+    "glm": {
+      "harness": "pi",
+      "thinking_off": true,
+      "model": "glm-4.7-flash",
+      "base": "https://open.bigmodel.cn/api/paas/v4",
+      "env": "ZHIPU_API_KEY"
+    },
+    "qwen": {
+      "harness": "pi",
+      "model": "qwen4-35b-a3b",
+      "base": "https://example.invalid/v1",
+      "env": "DUO_QWEN_KEY",
+      "provider": "user-qwen"
+    },
+    "flash": {
+      "harness": "opencode",
+      "model": "deepseek-v4-flash",
+      "base": "https://api.deepseek.com/v1",
+      "env": "DEEPSEEK_API_KEY",
+      "provider": "deepseek-api",
+      "thinking_off": true
+    },
+    "flash-acp": {
+      "harness": "opencode-acp",
+      "model": "deepseek-v4-flash",
+      "base": "https://api.deepseek.com/v1",
+      "env": "DEEPSEEK_API_KEY",
+      "provider": "deepseek-api",
+      "thinking_off": true
+    },
+    "critic": {
+      "harness": "pi",
+      "model": "deepseek-v4-flash",
+      "base": "https://api.deepseek.com/v1",
+      "env": "DEEPSEEK_API_KEY",
+      "provider": "deepseek-api",
+      "thinking_off": true
+    },
+    "pro": {
+      "harness": "pi",
+      "model": "deepseek-v4-pro",
+      "base": "https://api.deepseek.com/v1",
+      "env": "DEEPSEEK_API_KEY",
+      "provider": "deepseek-api"
+    }
+  }
+}
