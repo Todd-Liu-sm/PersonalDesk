@@ -9,7 +9,12 @@ typedef RowData = Map<String, dynamic>;
 class DeskFailure implements Exception {
   final String message;
   final bool revoked;
-  const DeskFailure(this.message, {this.revoked = false});
+  final bool connectionLost;
+  const DeskFailure(
+    this.message, {
+    this.revoked = false,
+    this.connectionLost = false,
+  });
   @override
   String toString() => message;
 }
@@ -104,9 +109,9 @@ class NetworkTasks implements TaskApi {
     } on DeskFailure {
       rethrow;
     } on HandshakeException {
-      throw const DeskFailure('无法确认电脑证书，请检查时间并重新扫码');
+      throw const DeskFailure('无法确认电脑证书，请检查时间并重新扫码', connectionLost: true);
     } catch (_) {
-      throw const DeskFailure('暂时连不上电脑，请检查网络、配对时间和防火墙');
+      throw const DeskFailure('暂时连不上电脑，请检查网络、配对时间和防火墙', connectionLost: true);
     }
   }
 

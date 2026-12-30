@@ -158,7 +158,10 @@ class Desk extends ChangeNotifier {
 
   void _failure(Object e) {
     if (e is DeskFailure && e.revoked) disconnect(quiet: true);
-    connected = false;
+    // 电脑直接关闭服务时收不到 403。先隐藏旧数据，保留连接以便短暂断网后自动重试。
+    connected = write = false;
+    shared = [];
+    _cursor = -1;
     error = e is DeskFailure ? e.message : '电脑连接中断，稍后将自动重试';
   }
 
@@ -207,7 +210,7 @@ class Desk extends ChangeNotifier {
       if (api != _api) throw const DeskFailure('配对已变更');
       return data;
     } on DeskFailure catch (e) {
-      if (api == _api && e.revoked) {
+      if (api == _api && (e.revoked || e.connectionLost)) {
         _failure(e);
         _emit();
       }
@@ -234,7 +237,7 @@ class Desk extends ChangeNotifier {
         if (api == _api) _failure(e);
       }
     } on DeskFailure catch (e) {
-      if (api == _api && e.revoked) _failure(e);
+      if (api == _api && (e.revoked || e.connectionLost)) _failure(e);
       rethrow;
     }
   }

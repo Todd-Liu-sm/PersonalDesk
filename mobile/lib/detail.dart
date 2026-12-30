@@ -74,8 +74,16 @@ class _DetailState extends State<Detail> {
     if (!desk.paired || !desk.shared.any((v) => v['id'] == id)) {
       setState(() {
         archived = true;
+        ready = loading = false;
+        task = {'id': id};
         messages = [];
         runs = [];
+        groups = [];
+        reply = null;
+        if (!desk.paired) {
+          drafts.clear();
+          note.clear();
+        }
       });
       return;
     }
@@ -197,7 +205,8 @@ class _DetailState extends State<Detail> {
             IconButton(
               icon: const Icon(Icons.refresh_rounded),
               tooltip: '刷新详情',
-              onPressed: () => refresh(),
+              onPressed: () =>
+                  desk.connected ? refresh() : desk.refresh(force: true),
             ),
         ],
       ),
@@ -210,6 +219,8 @@ class _DetailState extends State<Detail> {
                 ? Text(
                     widget.remote && !desk.paired
                         ? '配对已结束，已清除共享内容。'
+                        : widget.remote && !desk.connected
+                        ? reconnecting
                         : '这条任务已归档或删除。',
                   )
                 : ListView(

@@ -15,6 +15,7 @@ const headline = TextStyle(
   color: ink,
 );
 const sub = TextStyle(fontSize: 14, color: gray, height: 1.52);
+const reconnecting = '共享内容已隐藏，正在重新连接电脑。';
 
 String stamp(Object? value) {
   final t = DateTime.tryParse(value?.toString() ?? '')?.toLocal();

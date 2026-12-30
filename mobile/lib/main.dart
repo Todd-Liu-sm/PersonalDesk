@@ -275,6 +275,8 @@ class _HomeState extends State<Home> with WidgetsBindingObserver {
                       ? connection()
                       : remote && !paired
                       ? pairHint()
+                      : remote && !desk.connected
+                      ? const Center(child: Text(reconnecting, style: sub))
                       : tasks(list, remote),
                 ),
               ],
@@ -284,6 +286,8 @@ class _HomeState extends State<Home> with WidgetsBindingObserver {
       ),
       floatingActionButton: canAdd
           ? FloatingActionButton.extended(
+              // 断线重连时新旧按钮可能同时淡入淡出，不参与跨页面动画。
+              heroTag: null,
               backgroundColor: pine,
               foregroundColor: Colors.white,
               elevation: 2,

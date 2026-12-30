@@ -8,6 +8,7 @@ import 'package:personal_desk/hive.dart';
 
 class Fixture implements TaskApi {
   bool revoked = false, closed = false, allowed = true, failOnce = false;
+  bool offline = false;
   int revision = 3, reads = 0;
   final requests = <RowData>[];
   @override
@@ -20,6 +21,7 @@ class Fixture implements TaskApi {
   @override
   Future<RowData> call(RowData request) async {
     requests.add(request);
+    if (offline) throw const DeskFailure('电脑暂时离线', connectionLost: true);
     if (revoked) throw const DeskFailure('已撤销', revoked: true);
     final item = {
       'id': 'primary',
@@ -239,6 +241,47 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.textContaining('整理跨端任务'), findsNothing);
     expect(find.textContaining('配对已结束'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+    desk.dispose();
+  });
+  testWidgets('电脑直接停服时隐藏共享列表与详情，同一版本重连后重新读取', (tester) async {
+    final desk = Desk(PocketStore(null));
+    final api = Fixture();
+    await desk.add('手机上的草稿', '', 'p1', remote: false);
+    await desk.connect(api);
+    await tester.pumpWidget(PersonalDesk(desk));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('共享任务'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('整理跨端任务'));
+    await tester.pumpAndSettle();
+
+    api.offline = true;
+    await tester.pump(const Duration(seconds: 4));
+    await tester.pumpAndSettle();
+    expect(desk.paired, isTrue);
+    expect(desk.connected, isFalse);
+    expect(desk.shared, isEmpty);
+    expect(desk.write, isFalse);
+    expect(find.textContaining('共享内容已隐藏'), findsOneWidget);
+    expect(find.textContaining('整理跨端任务'), findsNothing);
+    expect(find.byType(RunHive), findsNothing);
+    expect(desk.local.single['title'], '手机上的草稿');
+
+    api.offline = false;
+    await tester.pump(const Duration(seconds: 4));
+    await tester.pumpAndSettle();
+    expect(desk.connected, isTrue);
+    expect(find.byType(RunHive), findsOneWidget);
+    expect(find.text('整理跨端任务'), findsOneWidget);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    api.offline = true;
+    await desk.refresh();
+    await tester.pumpAndSettle();
+    expect(find.textContaining('共享内容已隐藏'), findsOneWidget);
+    expect(find.textContaining('整理跨端任务'), findsNothing);
+    expect(find.text('新建共享任务'), findsNothing);
     await tester.pumpWidget(const SizedBox());
     desk.dispose();
   });
